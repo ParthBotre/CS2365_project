@@ -1,0 +1,75 @@
+@startuml
+
+'------------------------
+' Classes
+'------------------------
+class COSSystem {
+  + createAccount()
+  + login()
+  + addToCart()
+  + makeOrder()
+  + viewOrders()
+}
+
+class Customer {
+  - id : String
+  - password : String
+  - name : String
+  - address : String
+  - creditCard : String
+  - securityQuestion : String
+  - securityAnswer : String
+  + validatePassword()
+  + validateSecurityAnswer()
+}
+
+class Product {
+  - productId : String
+  - name : String
+  - description : String
+  - regularPrice : double
+  - salePrice : double
+}
+
+class Catalog {
+  - products : Map<String, Product>
+  + addProduct()
+  + getProduct()
+  + listProducts()
+}
+
+class Cart {
+  - items : Map<Product, Integer>
+  + addProduct()
+  + getSubtotal()
+}
+
+class Order {
+  - orderId : String
+  - orderDate : Date
+  - customerId : String
+  - items : Map<Product, Integer>
+  - total : double
+  - authCode : String
+  - deliveryMethod : DeliveryMethod
+}
+
+class PaymentProcessor {
+  + charge(creditCard: String, amount: double) : String
+}
+
+enum DeliveryMethod { MAIL, PICKUP }
+
+'------------------------
+' Associations
+'------------------------
+COSSystem --> Customer : manages >
+COSSystem --> Catalog : manages >
+COSSystem --> Order : manages >
+Customer "1" --> "1" Cart : owns >
+Cart "1" --> "*" Product : contains >
+Order "1" --> "*" Product : contains >
+
+Catalog "1" --> "*" Product : contains >
+
+@enduml
